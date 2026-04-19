@@ -17,8 +17,8 @@ from flask import Flask, jsonify, request
 # CONFIG -- FILL THESE IN
 # ============================================================
 
-DELTA_API_KEY    = "3DXdw9Rl6lPZQX5uhqxpj5A3WGpUPZ"
-DELTA_API_SECRET = "Afk30AH8tCfVZtc4f1kqf6h7e2iupMXyaUS51SZNq44v1tefKMxoY75EWc2Q"
+DELTA_API_KEY    = "VRZW7VPa0BkTy2yZtrp7AaY3PejGyM"
+DELTA_API_SECRET = "Omidq7v5upHUpcI6MhXB2WNmM5HIJdMHiZxfrxYXAhjDlSEM1BnLb4Dwtsgi"
 DELTA_BASE_URL   = "https://api.india.delta.exchange"
 
 SOL_SYMBOL       = "SOLUSD"
