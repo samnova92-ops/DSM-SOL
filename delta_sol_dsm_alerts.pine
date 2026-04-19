@@ -1,0 +1,75 @@
+//@version=5
+indicator("DSM Bot -- SOL 1HR", overlay=false)
+
+// ============================================================
+// DSM CALCULATION
+// ============================================================
+
+aLen   = 2
+yLen   = 5
+zLen   = 25
+
+hc     = ta.highest(close, aLen)
+lc     = ta.lowest(close,  aLen)
+top    = ta.ema(ta.ema(close - lc, yLen), zLen)
+bot    = ta.ema(ta.ema(hc    - lc, yLen), zLen)
+mom    = bot != 0 ? 100 * top / bot : 0
+momEma = ta.ema(mom, zLen)
+state  = mom > momEma ? 1 : mom < momEma ? -1 : 0
+
+// TrendAge -- 0 means just flipped this candle
+var int trendAge = 0
+trendAge := state == state[1] and state != 0 ? trendAge + 1 : 0
+
+// ============================================================
+// FLIP SIGNALS
+// ============================================================
+
+greenFlip = trendAge == 0 and state ==  1   // LONG
+redFlip   = trendAge == 0 and state == -1   // SHORT
+
+// ============================================================
+// PLOT
+// ============================================================
+
+hline(50, color=color.gray, linestyle=hline.style_dashed)
+
+plot(mom,    color=state == 1 ? color.green : color.red,
+     title="DSM", linewidth=2)
+plot(momEma, color=color.black, title="DSM EMA")
+
+plotshape(greenFlip,
+          style   = shape.triangleup,
+          location= location.bottom,
+          color   = color.green,
+          size    = size.normal,
+          title   = "Green Flip LONG")
+
+plotshape(redFlip,
+          style   = shape.triangledown,
+          location= location.top,
+          color   = color.red,
+          size    = size.normal,
+          title   = "Red Flip SHORT")
+
+// ============================================================
+// ALERTS
+//
+// GREEN flip → LONG  (bot closes SHORT if open, opens LONG)
+// RED flip   → SHORT (bot closes LONG if open, opens SHORT)
+//
+// IMPORTANT: Set alert to "Once Per Bar Close"
+// Webhook : https://your-bot.railway.app/webhook
+// ============================================================
+
+alertcondition(
+    greenFlip,
+    title   = "SOL GREEN FLIP -- LONG",
+    message = '{"signal":"LONG","price":{{close}},"secret":"your_secret_here"}'
+)
+
+alertcondition(
+    redFlip,
+    title   = "SOL RED FLIP -- SHORT",
+    message = '{"signal":"SHORT","price":{{close}},"secret":"your_secret_here"}'
+)
