@@ -683,5 +683,10 @@ if __name__ == "__main__":
     log.info("=" * 55)
     log.info("  Waiting for SOL DSM flip...")
     log.info("=" * 55)
+       (before app.run):
+@app.route("/myip", methods=["GET"])
+def my_ip():
+    resp = requests.get("https://api.ipify.org?format=json")
+    return jsonify(resp.json())
 
     app.run(host="0.0.0.0", port=5000, debug=False)
