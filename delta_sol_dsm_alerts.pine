@@ -65,11 +65,11 @@ plotshape(redFlip,
 alertcondition(
     greenFlip,
     title   = "SOL GREEN FLIP -- LONG",
-    message = '{"signal":"LONG","price":{{close}},"secret":"your_secret_here"}'
+    message = '{"signal":"LONG","price":{{close}},"secret":"solbot2026"}'
 )
 
 alertcondition(
     redFlip,
     title   = "SOL RED FLIP -- SHORT",
-    message = '{"signal":"SHORT","price":{{close}},"secret":"your_secret_here"}'
+    message = '{"signal":"SHORT","price":{{close}},"secret":"solbot2026"}'
 )
